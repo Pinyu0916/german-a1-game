@@ -1,0 +1,1213 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="用德語破解文法迷霧，搭上小鎮的最後一班列車。">
+<title>霧鎮德語旅程 · Nebelstadt</title>
+<style>
+:root{color-scheme:dark;--ink:#faf0db;--dim:#b9c7c1;--gold:#f3bc70;--line:#43544e;--panel:#202e2b;--bg:#121c1b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid #fff;outline-offset:3px}button:disabled{cursor:default}
+header{border-bottom:1px solid var(--line)}.bar,main{width:min(1120px,calc(100% - 36px));margin:auto}.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0}.brand{font-family:Georgia,serif;letter-spacing:.11em;font-size:22px;color:var(--gold)}.bar button,.subtle{background:transparent;border:1px solid var(--line);border-radius:6px;padding:7px 12px}.bar aside{display:flex;gap:8px}
+main{padding:27px 0 40px}.hero{position:relative;isolation:isolate;min-height:300px;display:flex;align-items:center;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#2f4945}.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#12201ff7 4%,#152623da 32%,transparent 83%);z-index:-1}.intro{padding:35px clamp(20px,5vw,60px);max-width:550px}.eyebrow,.label{color:var(--gold);font-size:.88rem;letter-spacing:.11em}.intro h1{margin:6px 0 12px;font-family:Georgia,"Noto Serif TC",serif;font-size:clamp(34px,6vw,67px);line-height:1.13;letter-spacing:.04em}.intro p{margin:0;max-width:355px;color:#e4ebe2}.progress{margin-top:21px;color:var(--gold);font-weight:650}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:17px 0}.stop{text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:12px 15px}.stop small{display:block;color:var(--dim);font-size:.83rem}.stop[aria-current=true]{border-color:var(--gold);background:#3e3528}.stop:disabled{color:#a5b4ad;background:#192421}.stop b{color:var(--gold);margin-right:7px}
+.layout{display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:start}.panel{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:24px}.layout aside{display:grid;gap:16px}h2{margin:2px 0 8px;font-family:Georgia,"Noto Serif TC",serif;font-size:28px}h3{margin:0 0 8px;font-size:1.1rem}.muted{color:var(--dim)}p{margin:0 0 12px}.prompt{background:#15211f;border-left:3px solid var(--gold);border-radius:4px;padding:14px;margin:16px 0 12px}.prompt strong{display:block;font-size:1.37rem}.options{display:grid;gap:8px}.answer{background:#293a36;border:1px solid #546760;border-radius:6px;text-align:left;padding:10px 14px}.answer:not(:disabled):hover,.subtle:hover,.bar button:hover,.stop:not(:disabled):hover{border-color:var(--gold);filter:brightness(1.16)}.answer.correct{background:#294638;border-color:#a1d6a5}.answer.wrong{border-color:#ef9b83}.feedback:not(:empty){margin-top:12px}.feedback{color:#f5d8ad}.primary{background:var(--gold);color:#251b13;border:0;border-radius:6px;padding:9px 15px;font-weight:750;margin-top:9px}.legend{display:flex;flex-wrap:wrap;gap:8px;margin:7px 0 13px}.legend span{padding:3px 9px;border-radius:4px;background:#273946}.legend span:nth-child(2){background:#583739}.legend span:nth-child(3){background:#2e493b}.term{color:var(--gold);font-family:Georgia,serif;font-size:1.7rem}dialog{max-width:min(92vw,520px);border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);padding:25px}dialog::backdrop{background:#101817c9}li{margin-bottom:7px}.ticket{border:1px dashed var(--gold);padding:14px;border-radius:7px;color:var(--gold)}
+@media(max-width:650px){.layout{grid-template-columns:1fr}nav{grid-template-columns:1fr 1fr}.hero{min-height:265px}.hero:before{background:linear-gradient(90deg,#12201ff5,#15262380)}.panel{padding:18px}.brand{font-size:17px}.bar button{padding:5px 8px}}
+@media(prefers-reduced-motion:no-preference){button{transition:background-color .15s,border-color .15s}}
+
+.travel-modes{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0}.travel-modes button[aria-pressed=true]{background:var(--gold);color:#281e17;border-color:var(--gold);font-weight:700}
+#workshop[hidden],#story[hidden]{display:none}.workshop-grid{display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:start}.challenge-menu{display:grid;gap:10px}.challenge-menu button{text-align:left}.challenge-menu .answer strong{display:block}
+.meter{height:8px;width:100%;accent-color:var(--gold);margin:0 0 14px}.loot{padding:10px 0;border-top:1px solid var(--line);color:var(--gold)}.loot span{color:var(--dim)}
+#journal{width:min(680px,93vw);max-width:93vw}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters input,.filters select{font:inherit;color:var(--ink);background:#15211f;border:1px solid var(--line);padding:8px;border-radius:5px}.filters input{min-width:0;flex:1}.results{max-height:46vh;overflow:auto;padding-left:20px}.pager{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.source{font-size:.86rem;color:var(--dim)}.source a{color:var(--gold)}
+.reward{color:var(--gold);font-weight:700}.station-animation{background:#172725;border-radius:8px;overflow:hidden;height:67px;margin:12px 0 18px;border-bottom:4px double #798981;position:relative}.train{position:absolute;left:26%;top:17px;display:flex;gap:4px}.train span{height:36px;width:45px;background:#8f5b38;border-radius:7px 7px 3px 3px;border-bottom:6px solid #29312e;box-shadow:inset 0 -2px #e2ab61}.train span:first-child{border-radius:16px 6px 3px 3px}.train span:before{content:"";display:block;width:25px;height:11px;margin:7px auto;background:repeating-linear-gradient(90deg,#f4d498 0 7px,#6b543e 7px 9px)}
+@media(prefers-reduced-motion:no-preference){.train{animation:depart 3s ease-in forwards}.answer.correct,.stamp-pop{animation:stamp .38s ease-out}@keyframes depart{0%,22%{transform:translateX(0)}100%{transform:translateX(70vw)}}@keyframes stamp{0%{transform:scale(.96)}55%{transform:scale(1.025)}100%{transform:scale(1)}}}
+@media(max-width:650px){.workshop-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="brand">✦ NEBELSTADT</div><aside><button id="book">詞彙手冊</button><button id="restart">重新開始</button></aside></div></header>
+<main>
+<section class="hero" aria-labelledby="title"><canvas width="1120" height="360" aria-hidden="true"></canvas><div class="intro"><div class="eyebrow">DEUTSCH A1 · 德語入門冒險</div><h1 id="title">霧鎮德語旅程</h1><p>你帶著一只詞性羅盤來到霧鎮。修好路標、接上居民的對話，找出通往中央車站的路。</p><div class="progress" id="progress"></div></div></section>
+<div class="travel-modes" aria-label="遊戲模式"><button class="subtle" id="storyMode" aria-pressed="true">小鎮主線</button><button class="subtle" id="practiceMode" aria-pressed="false">迷霧試煉</button></div>
+<div id="story">
+<nav id="route" aria-label="小鎮路線"></nav>
+<div class="layout"><section class="panel" id="task" aria-label="語言機關"></section>
+<aside><section class="panel"><h3>✦ 詞性羅盤</h3><div class="legend" lang="de"><span>der 陽性</span><span>die 陰性</span><span>das 中性</span></div><p class="muted" id="tip"></p></section>
+<section class="panel"><div class="label">WORTKARTE · 單字卡</div><div id="card"></div><button id="cardNext" class="subtle">換一張單字卡</button></section></aside></div>
+</div>
+<div id="workshop" class="workshop-grid" hidden>
+ <section id="challenge" class="panel" aria-label="迷霧試煉"></section>
+ <aside id="rewards" class="panel" aria-label="旅人收藏"></aside>
+</div>
+</main>
+<dialog id="journal"><h2>詞彙手冊</h2><div class="filters"><input id="lookup" type="search" aria-label="搜尋德文或中文" placeholder="搜尋德文或中文"><select id="topics" aria-label="詞彙分類"></select></div><p id="wordCount" class="muted"></p><ul id="words" class="results"></ul><div class="pager"><button class="subtle" id="wordPrev">上一頁</button><button class="subtle" id="wordNext">下一頁</button></div><p class="source">收錄字母詞表、13 組主題詞彙與生活用語補充。 <a href="https://www.goethe.de/pro/relaunch/prf/de/A1_SD1_Wortliste_02.pdf" target="_blank" rel="noopener">Goethe-Institut 官方詞表（PDF）</a></p><form method="dialog"><button class="subtle">關閉</button></form></dialog>
+<dialog id="reset"><h2>重新開始旅程？</h2><p>已取得的路線印章與車票將被清除。迷霧試煉的收藏會保留。</p><form method="dialog"><button class="subtle">取消</button> <button class="primary" id="confirmReset" type="button">重新開始</button></form></dialog>
+<script>
+const places=[
+ {name:'小鎮廣場',de:'Marktplatz',story:'石板路旁的木牌掉了兩個字。用詞性羅盤把冠詞補回去，找出往麵包店的路。',tip:'把名詞和冠詞一起記。這裡的單數路標用主格 der、die、das。',cards:[['der Markt','市集'],['die Straße','街道'],['das Rathaus','市政廳']],questions:[
+  ['___ Straße','街道',['der','die','das'],1,'Straße 是陰性名詞，因此路標寫 die Straße。'],
+  ['___ Rathaus','市政廳',['die','das','der'],1,'Rathaus 是中性名詞，因此路標寫 das Rathaus。']]},
+ {name:'麵包店',de:'Bäckerei',story:'店員聽不清你的招呼。接上對話，她就會指給你看通往河畔的路。',tip:'bitte 可以讓請求更有禮貌。點餐時可以用 Ich hätte gern … 表達「我想要……」。',cards:[['das Brot','麵包'],['die Bäckerei','麵包店'],['Guten Morgen!','早安！']],questions:[
+  ['Guten Morgen!','店員向你道早安。你怎麼回應？',['Gute Nacht!','Auf Wiedersehen!','Guten Morgen!'],2,'Guten Morgen! 用在早晨，也可以用同一句回應。'],
+  ['Ich hätte gern ein Brot, ___.','我想要一份麵包，麻煩您。',['bitte','links','morgen'],0,'bitte 在這句話裡表示「請、麻煩您」。應直接說 ein Brot，因為 Brot 是中性名詞。']]},
+ {name:'河畔街口',de:'Am Fluss',story:'河邊的指示牌只剩一半。看懂路人給的方向，修復通往中央車站的路標。',tip:'geradeaus 是「直走」，links 是「左邊」，rechts 是「右邊」。',cards:[['der Fluss','河流'],['geradeaus','直走'],['rechts','右邊']],questions:[
+  ['Gehen Sie geradeaus.','路人請你怎麼走？',['往右轉','往前直走','往左轉'],1,'geradeaus 是「直走」。Gehen Sie … 是禮貌的指路說法。'],
+  ['Der Bahnhof ist rechts.','車站在哪一邊？',['右邊','左邊','正前方'],0,'rechts 表示「右邊」。左邊是 links。']]},
+ {name:'中央車站',de:'Hauptbahnhof',story:'霧散了，候車大廳亮起暖燈。到售票窗口買票，再確認列車從哪個月台出發。',tip:'nach 加上城市名表示目的地。Gleis 加上數字可用來辨認列車的股道。',cards:[['die Fahrkarte','車票'],['das Gleis','股道'],['der Hauptbahnhof','中央車站']],questions:[
+  ['Eine Fahrkarte ___ Berlin, bitte.','請給我一張去柏林的車票。',['links','morgen','nach'],2,'nach Berlin 表示「前往柏林」。'],
+  ['Der Zug fährt von Gleis zwei ab.','你要去哪一個股道搭車？',['一號股道','二號股道','三號股道'],1,'zwei 是「二」。von Gleis zwei 表示「從二號股道」。']]}
+];
+const key='nebelstadt-progress-v1';
+const get=id=>document.getElementById(id);
+function load(){
+ try{const saved=JSON.parse(localStorage.getItem(key));if(Array.isArray(saved)&&saved.length===4&&saved.every((n,i)=>Number.isInteger(n)&&n>=0&&n<=places[i].questions.length&&(i===0||n===0||saved[i-1]===places[i-1].questions.length)))return saved;}catch{}
+ return [0,0,0,0];
+}
+function save(){try{localStorage.setItem(key,JSON.stringify(counts));}catch{}}
+const done=i=>counts[i]===places[i].questions.length;
+const unlocked=i=>i===0||done(i-1);
+let counts=load(),current=places.reduce((last,_,i)=>unlocked(i)?i:last,0),card=0,answered=false,wrong=-1;
+function showCard(){
+ const [word,meaning]=places[current].cards[card];
+ get('card').innerHTML='<div class="term" lang="de">'+word+'</div><p>'+meaning+'</p>';
+}
+function route(){
+ get('progress').textContent='路線印章 '+places.filter((_,i)=>done(i)).length+' / '+places.length;
+ get('route').innerHTML=places.map((place,i)=>'<button class="stop" data-stop="'+i+'" '+(unlocked(i)?'':'disabled')+' aria-current="'+(i===current)+'"><b>'+ (done(i)?'✓':unlocked(i)?'◇':'·')+'</b>'+place.name+'<small lang="de">'+place.de+'</small></button>').join('');
+}
+function render(focus=false){
+ const place=places[current];answered=false;wrong=-1;
+ get('tip').textContent=place.tip;showCard();route();
+ let markup='<div class="label" lang="de">'+place.de+'</div><h2 tabindex="-1">'+place.name+'</h2>';
+ if(done(current)){
+  markup+=current===places.length-1?'<p class="ticket"><strong lang="de">Fahrkarte · Nebelstadt – Berlin</strong><br>柏林方向 · 二號股道</p><p>你踏上月台，列車在晨霧散去時啟程。旅程完成！</p><div class="station-animation" aria-hidden="true"><div class="train"><span></span><span></span><span></span></div></div><button class="primary" data-workshop>挑戰迷霧試煉</button>':'<p>路線印章已取得。通往下一站的路已開啟。</p><button class="primary" data-next>前往'+places[current+1].name+'</button>';
+  markup+='<button class="subtle" data-review style="display:block;margin-top:10px">查看本區解答</button><div id="review"></div>';
+ }else{
+  const [line,translation,options]=place.questions[counts[current]];
+  markup+='<p>'+place.story+'</p><div class="prompt"><span class="muted">語言機關 '+(counts[current]+1)+' / '+place.questions.length+'</span><strong lang="de">'+line+'</strong><span>'+translation+'</span></div><div class="options">'+options.map((option,i)=>'<button class="answer" data-answer="'+i+'"'+(/[\u4e00-\u9fff]/.test(option)?'':' lang="de"')+'>'+option+'</button>').join('')+'</div><div id="feedback" class="feedback" role="status"></div><div id="action"></div>';
+ }
+ get('task').innerHTML=markup;
+ if(focus)get('task').querySelector('h2').focus();
+}
+function visit(i){if(!unlocked(i))return;current=i;card=0;render(true);}
+get('route').onclick=e=>{const stop=e.target.closest('[data-stop]');if(stop)visit(Number(stop.dataset.stop));};
+get('task').onclick=e=>{
+ const button=e.target.closest('button');if(!button)return;
+ if(button.hasAttribute('data-workshop')){openPractice();return;}
+ if(button.hasAttribute('data-next')){visit(current+1);return;}
+ if(button.hasAttribute('data-review')){
+  get('review').innerHTML='<ol>'+places[current].questions.map(q=>'<li>'+q[4]+'</li>').join('')+'</ol>';return;
+ }
+ if(button.hasAttribute('data-continue')){save();render(true);return;}
+ if(!button.hasAttribute('data-answer')||answered)return;
+ const choice=Number(button.dataset.answer),[, , , correct,explanation]=places[current].questions[counts[current]];
+ const buttons=[...get('task').querySelectorAll('[data-answer]')];
+ if(wrong>=0)buttons[wrong].classList.remove('wrong');
+ if(choice!==correct){wrong=choice;button.classList.add('wrong');get('feedback').textContent='迷霧還在。看看詞性羅盤的提示，再試一次。';return;}
+ answered=true;button.classList.add('correct');buttons.forEach(b=>b.disabled=true);
+ get('feedback').textContent='答對了！'+explanation;
+ counts[current]++;save();route();
+ get('action').innerHTML='<button class="primary" data-continue>'+(done(current)?'查看通關結果':'下一題')+'</button>';
+ get('action').firstChild.focus();
+};
+get('cardNext').onclick=()=>{card=(card+1)%places[current].cards.length;showCard();};
+get('restart').onclick=()=>get('reset').showModal();
+get('confirmReset').onclick=()=>{counts=[0,0,0,0];save();get('reset').close();visit(0);};
+render();
+const ctx=document.querySelector('canvas').getContext('2d');
+function shape(points,color){
+ ctx.fillStyle=color;ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill();
+}
+function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h);}
+const sky=ctx.createLinearGradient(0,0,0,360);
+sky.addColorStop(0,'#284646');sky.addColorStop(.63,'#678178');sky.addColorStop(1,'#364d47');
+rect(0,0,1120,360,sky);
+ctx.fillStyle='#edd3a5';ctx.beginPath();ctx.arc(912,74,31,0,Math.PI*2);ctx.fill();
+shape([[0,253],[185,137],[324,217],[465,126],[622,226],[752,144],[885,220],[1030,128],[1120,169],[1120,360],[0,360]],'#496762');
+function house(x,y,w,h,wall,roof){
+ rect(x,y,w,h,wall);
+ shape([[x-9,y],[x+w*.52,y-w*.63],[x+w+9,y]],roof);
+ rect(x+w*.73,y-w*.36,11,w*.36,roof);
+ for(let row=0;row<2;row++)for(let col=0;col<2;col++){
+  const left=x+w*(.19+col*.47),top=y+13+row*35;
+  rect(left,top,14,21,'#243631');rect(left+2,top+2,10,17,'#e6af6d');rect(left+6,top+2,2,17,'#68503a');rect(left+2,top+9,10,2,'#68503a');
+ }
+}
+house(536,198,97,100,'#496159','#2e4441');
+house(628,183,80,117,'#867361','#344846');
+rect(714,136,47,160,'#657671');
+shape([[707,139],[738,65],[770,139]],'#314642');
+rect(735,54,5,25,'#314642');
+ctx.fillStyle='#e0bd83';ctx.beginPath();ctx.arc(738,155,12,0,Math.PI*2);ctx.fill();
+shape([[737,146],[739,146],[739,155],[744,158],[743,160],[737,157]],'#354843');
+house(761,213,105,100,'#866d5b','#514744');
+house(860,189,121,124,'#6b8074','#344b47');
+house(982,222,107,96,'#90765b','#4e4940');
+shape([[0,320],[471,294],[672,295],[810,308],[1120,309],[1120,360],[0,360]],'#304843');
+shape([[600,360],[775,306],[827,305],[1000,360]],'#51645a');
+for(const [x,y] of [[845,294],[940,320],[662,324]]){
+ rect(x,y-38,3,39,'#293d36');rect(x-4,y-42,11,11,'#a17d52');rect(x-2,y-40,7,7,'#f0c083');
+}
+for(let i=0;i<5;i++){
+ const fog=ctx.createLinearGradient(0,235+i*18,0,273+i*18);
+ fog.addColorStop(0,'#d5e8e100');fog.addColorStop(.55,'#ccdcd22b');fog.addColorStop(1,'#d5e8e100');
+ rect(0,235+i*18,1120,38,fog);
+}
+</script>
+<script>
+// Goethe-Zertifikat A1 Start Deutsch 1, alphabetic list and 13 word groups. Traditional Chinese glosses written for this game.
+const vocabulary = [
+  ["ab", "從…起", ["字母詞表"]],
+  ["aber", "但是", ["字母詞表"]],
+  ["abfahren", "出發", ["字母詞表"]],
+  ["die Abfahrt", "出發", ["字母詞表"]],
+  ["abgeben", "繳交", ["字母詞表"]],
+  ["abholen", "接人、領取", ["字母詞表"]],
+  ["der Absender", "寄件人", ["字母詞表"]],
+  ["Achtung", "注意", ["字母詞表"]],
+  ["die Adresse", "地址", ["字母詞表"]],
+  ["all-", "全部", ["字母詞表"]],
+  ["allein", "獨自", ["字母詞表"]],
+  ["also", "所以、那麼", ["字母詞表"]],
+  ["alt", "老的", ["字母詞表"]],
+  ["das Alter", "年齡", ["字母詞表"]],
+  ["an", "在…旁、於", ["字母詞表"]],
+  ["anbieten", "提供", ["字母詞表"]],
+  ["das Angebot", "優惠、提案", ["字母詞表"]],
+  ["ander-", "其他的", ["字母詞表"]],
+  ["anfangen", "開始", ["字母詞表"]],
+  ["der Anfang", "起頭", ["字母詞表"]],
+  ["anklicken", "點擊", ["字母詞表"]],
+  ["ankommen", "抵達", ["字母詞表"]],
+  ["die Ankunft", "抵達", ["字母詞表"]],
+  ["ankreuzen", "勾選", ["字母詞表"]],
+  ["anmachen", "打開", ["字母詞表"]],
+  ["(sich) anmelden", "報名", ["字母詞表"]],
+  ["die Anmeldung", "報名", ["字母詞表"]],
+  ["die Anrede", "稱呼", ["字母詞表"]],
+  ["anrufen", "打電話", ["字母詞表"]],
+  ["der Anruf", "來電", ["字母詞表"]],
+  ["der Anrufbeantworter", "電話答錄機", ["字母詞表"]],
+  ["die Ansage", "廣播", ["字母詞表"]],
+  ["der Anschluss", "轉乘、接通", ["字母詞表"]],
+  ["an sein", "開著", ["字母詞表"]],
+  ["antworten", "回答", ["字母詞表"]],
+  ["die Antwort", "答案", ["字母詞表"]],
+  ["die Anzeige", "廣告", ["字母詞表"]],
+  ["(sich) anziehen", "穿衣", ["字母詞表"]],
+  ["das Apartment", "公寓套房", ["字母詞表"]],
+  ["der Apfel", "蘋果", ["字母詞表"]],
+  ["der Appetit", "食慾", ["字母詞表"]],
+  ["arbeiten", "工作", ["字母詞表"]],
+  ["die Arbeit", "工作", ["字母詞表"]],
+  ["arbeitslos", "失業的", ["字母詞表"]],
+  ["der Arbeitsplatz", "工作場所", ["字母詞表"]],
+  ["der Arm", "手臂", ["字母詞表"]],
+  ["der Arzt", "醫師", ["字母詞表"]],
+  ["auch", "也", ["字母詞表"]],
+  ["auf", "在…上", ["字母詞表"]],
+  ["die Aufgabe", "任務", ["字母詞表"]],
+  ["aufhören", "停止", ["字母詞表"]],
+  ["auf sein", "開著、敞開", ["字母詞表"]],
+  ["aufstehen", "起床", ["字母詞表"]],
+  ["der Aufzug", "電梯", ["字母詞表"]],
+  ["das Auge", "眼睛", ["字母詞表"]],
+  ["aus", "從…來", ["字母詞表"]],
+  ["der Ausflug", "出遊", ["字母詞表"]],
+  ["ausfüllen", "填寫", ["字母詞表"]],
+  ["der Ausgang", "出口", ["字母詞表"]],
+  ["die Auskunft", "資訊、詢問處", ["字母詞表"]],
+  ["das Ausland", "國外", ["字母詞表"]],
+  ["der Ausländer", "外國人", ["字母詞表"]],
+  ["ausländisch", "外國的", ["字母詞表"]],
+  ["ausmachen", "關掉", ["字母詞表"]],
+  ["die Aussage", "陳述", ["字母詞表"]],
+  ["aussehen", "看起來", ["字母詞表"]],
+  ["aus sein", "關著、結束了", ["字母詞表"]],
+  ["aussteigen", "下車", ["字母詞表"]],
+  ["der Ausweis", "身分證件", ["字母詞表"]],
+  ["(sich) ausziehen", "脫衣", ["字母詞表"]],
+  ["das Auto", "汽車", ["字母詞表"]],
+  ["die Autobahn", "高速公路", ["字母詞表"]],
+  ["der Automat", "自動機", ["字母詞表"]],
+  ["automatisch", "自動的", ["字母詞表"]],
+  ["das Baby", "嬰兒", ["字母詞表"]],
+  ["die Bäckerei", "麵包店", ["字母詞表"]],
+  ["das Bad", "浴室", ["字母詞表"]],
+  ["baden", "洗澡、泡澡", ["字母詞表"]],
+  ["die Bahn", "鐵路、列車", ["字母詞表"]],
+  ["der Bahnhof", "火車站", ["字母詞表"]],
+  ["der Bahnsteig", "月台", ["字母詞表"]],
+  ["bald", "不久", ["字母詞表"]],
+  ["der Balkon", "陽台", ["字母詞表"]],
+  ["die Banane", "香蕉", ["字母詞表"]],
+  ["die Bank", "銀行、長椅", ["字母詞表"]],
+  ["bar", "用現金", ["字母詞表"]],
+  ["der Bauch", "肚子", ["字母詞表"]],
+  ["der Baum", "樹", ["字母詞表"]],
+  ["der Beamte", "公務員", ["字母詞表"]],
+  ["bedeuten", "意思是", ["字母詞表"]],
+  ["beginnen", "開始", ["字母詞表"]],
+  ["bei", "在…處", ["字母詞表"]],
+  ["beide", "兩者", ["字母詞表"]],
+  ["das Bein", "腿", ["字母詞表"]],
+  ["das Beispiel", "例子", ["字母詞表"]],
+  ["zum Beispiel/z. B.", "例如", ["字母詞表"]],
+  ["bekannt", "有名的、熟悉的", ["字母詞表"]],
+  ["der/die Bekannte", "熟人", ["字母詞表"]],
+  ["bekommen", "收到", ["字母詞表"]],
+  ["benutzen", "使用", ["字母詞表"]],
+  ["der Beruf", "職業", ["字母詞表"]],
+  ["besetzt", "已占用", ["字母詞表"]],
+  ["besichtigen", "參觀", ["字母詞表"]],
+  ["besser", "較好", ["字母詞表"]],
+  ["best-", "最好的", ["字母詞表"]],
+  ["bestellen", "訂購、點餐", ["字母詞表"]],
+  ["besuchen", "拜訪、參加", ["字母詞表"]],
+  ["das Bett", "床", ["字母詞表"]],
+  ["bezahlen", "支付", ["字母詞表"]],
+  ["das Bier", "啤酒", ["字母詞表"]],
+  ["das Bild", "圖片", ["字母詞表"]],
+  ["billig", "便宜", ["字母詞表"]],
+  ["die Birne", "梨子", ["字母詞表"]],
+  ["bis", "直到", ["字母詞表"]],
+  ["bisschen", "一點點", ["字母詞表"]],
+  ["bitte", "請、不客氣", ["字母詞表"]],
+  ["die Bitte", "請求", ["字母詞表"]],
+  ["bitten", "請求", ["字母詞表"]],
+  ["bitter", "苦的", ["字母詞表"]],
+  ["bleiben", "留下", ["字母詞表"]],
+  ["der Bleistift", "鉛筆", ["字母詞表"]],
+  ["der Blick", "一瞥、景觀", ["字母詞表"]],
+  ["die Blume", "花", ["字母詞表"]],
+  ["der Bogen", "弧、紙張", ["字母詞表"]],
+  ["böse", "生氣的、壞的", ["字母詞表"]],
+  ["brauchen", "需要", ["字母詞表"]],
+  ["breit", "寬的", ["字母詞表"]],
+  ["der Brief", "信", ["字母詞表"]],
+  ["die Briefmarke", "郵票", ["字母詞表"]],
+  ["bringen", "帶來", ["字母詞表"]],
+  ["das Brot", "麵包", ["字母詞表"]],
+  ["das Brötchen", "小圓麵包", ["字母詞表"]],
+  ["der Bruder", "兄弟", ["字母詞表"]],
+  ["das Buch", "書", ["字母詞表"]],
+  ["der Buchstabe", "字母", ["字母詞表"]],
+  ["buchstabieren", "拼讀", ["字母詞表"]],
+  ["der Bus", "公車", ["字母詞表"]],
+  ["die Butter", "奶油", ["字母詞表"]],
+  ["das Café", "咖啡館", ["字母詞表"]],
+  ["die CD", "光碟", ["字母詞表"]],
+  ["der Chef", "主管", ["字母詞表"]],
+  ["circa/ca.", "大約", ["字母詞表"]],
+  ["der Computer", "電腦", ["字母詞表"]],
+  ["da", "這裡、那裡", ["字母詞表"]],
+  ["die Dame", "女士", ["字母詞表"]],
+  ["daneben", "在旁邊", ["字母詞表"]],
+  ["danken", "道謝", ["字母詞表"]],
+  ["der Dank", "謝意", ["字母詞表"]],
+  ["danke", "謝謝", ["字母詞表"]],
+  ["dann", "然後", ["字母詞表"]],
+  ["das Datum", "日期", ["字母詞表"]],
+  ["dauern", "持續", ["字母詞表"]],
+  ["dein-", "你的", ["字母詞表"]],
+  ["denn", "因為", ["字母詞表"]],
+  ["der", "定冠詞（陽性主格）", ["字母詞表"]],
+  ["dich", "你（受格）", ["字母詞表"]],
+  ["dies-", "這個", ["字母詞表"]],
+  ["dir", "你（與格）", ["字母詞表"]],
+  ["die Disco", "舞廳", ["字母詞表"]],
+  ["der Doktor", "博士、醫師", ["字母詞表"]],
+  ["das Doppelzimmer", "雙人房", ["字母詞表"]],
+  ["das Dorf", "村莊", ["字母詞表"]],
+  ["dort", "那裡", ["字母詞表"]],
+  ["draußen", "外面", ["字母詞表"]],
+  ["drucken", "列印", ["字母詞表"]],
+  ["der Drucker", "印表機", ["字母詞表"]],
+  ["drücken", "按壓", ["字母詞表"]],
+  ["durch", "穿過", ["字母詞表"]],
+  ["die Durchsage", "廣播公告", ["字母詞表"]],
+  ["dürfen", "獲准、可以", ["字母詞表"]],
+  ["der Durst", "口渴", ["字母詞表"]],
+  ["(sich) duschen", "淋浴", ["字母詞表"]],
+  ["die Dusche", "淋浴間", ["字母詞表"]],
+  ["die Ecke", "角落", ["字母詞表"]],
+  ["die Ehefrau", "妻子", ["字母詞表"]],
+  ["der Ehemann", "丈夫", ["字母詞表"]],
+  ["das Ei", "雞蛋", ["字母詞表"]],
+  ["eilig", "匆忙的", ["字母詞表"]],
+  ["ein-", "一個（不定冠詞）", ["字母詞表"]],
+  ["einfach", "簡單、單程", ["字母詞表"]],
+  ["der Eingang", "入口", ["字母詞表"]],
+  ["einkaufen", "購物", ["字母詞表"]],
+  ["einladen", "邀請", ["字母詞表"]],
+  ["die Einladung", "邀請", ["字母詞表"]],
+  ["einmal", "一次", ["字母詞表"]],
+  ["einsteigen", "上車", ["字母詞表"]],
+  ["der Eintritt", "入場、門票費", ["字母詞表"]],
+  ["das Einzelzimmer", "單人房", ["字母詞表"]],
+  ["die Eltern (pl.)", "父母", ["字母詞表"]],
+  ["die E-Mail", "電子郵件", ["字母詞表"]],
+  ["der Empfänger", "收件人", ["字母詞表"]],
+  ["empfehlen", "推薦", ["字母詞表"]],
+  ["enden", "結束", ["字母詞表"]],
+  ["das Ende", "結尾", ["字母詞表"]],
+  ["entschuldigen", "原諒", ["字母詞表"]],
+  ["die Entschuldigung", "抱歉", ["字母詞表"]],
+  ["er", "他", ["字母詞表"]],
+  ["das Ergebnis", "結果", ["字母詞表"]],
+  ["erklären", "解釋", ["字母詞表"]],
+  ["erlauben", "允許", ["字母詞表"]],
+  ["der Erwachsene", "成年人", ["字母詞表"]],
+  ["erzählen", "敘述", ["字母詞表"]],
+  ["es", "它", ["字母詞表"]],
+  ["essen", "吃", ["字母詞表"]],
+  ["das Essen", "餐點", ["字母詞表"]],
+  ["euer", "你們的", ["字母詞表"]],
+  ["fahren", "搭車、駕駛", ["字母詞表"]],
+  ["der Fahrer", "駕駛員", ["字母詞表"]],
+  ["die Fahrkarte", "車票", ["字母詞表"]],
+  ["das Fahrrad", "腳踏車", ["字母詞表"]],
+  ["falsch", "錯誤的", ["字母詞表"]],
+  ["die Familie", "家庭", ["字母詞表"]],
+  ["der Familienname", "姓氏", ["字母詞表"]],
+  ["der Familienstand", "婚姻狀況", ["字母詞表"]],
+  ["die Farbe", "顏色", ["字母詞表"]],
+  ["das Fax", "傳真", ["字母詞表"]],
+  ["Feier-", "節慶用前綴", ["字母詞表"]],
+  ["feiern", "慶祝", ["字母詞表"]],
+  ["fehlen", "缺少、缺席", ["字母詞表"]],
+  ["der Fehler", "錯誤", ["字母詞表"]],
+  ["fernsehen", "看電視", ["字母詞表"]],
+  ["fertig", "準備好、完成", ["字母詞表"]],
+  ["das Feuer", "火", ["字母詞表"]],
+  ["das Fieber", "發燒", ["字母詞表"]],
+  ["der Film", "電影", ["字母詞表"]],
+  ["finden", "找到", ["字母詞表"]],
+  ["die Firma", "公司", ["字母詞表"]],
+  ["der Fisch", "魚", ["字母詞表"]],
+  ["die Flasche", "瓶子", ["字母詞表"]],
+  ["das Fleisch", "肉", ["字母詞表"]],
+  ["fliegen", "飛", ["字母詞表"]],
+  ["abfliegen", "起飛", ["字母詞表"]],
+  ["der Abflug", "起飛", ["字母詞表"]],
+  ["der Flughafen", "機場", ["字母詞表"]],
+  ["das Flugzeug", "飛機", ["字母詞表"]],
+  ["das Formular", "表格", ["字母詞表"]],
+  ["das Foto", "照片", ["字母詞表"]],
+  ["fragen", "詢問", ["字母詞表"]],
+  ["die Frage", "問題", ["字母詞表"]],
+  ["die Frau", "女人、太太", ["字母詞表"]],
+  ["frei", "空著、自由", ["字母詞表"]],
+  ["die Freizeit", "空閒時間", ["字母詞表"]],
+  ["fremd", "陌生的", ["字母詞表"]],
+  ["(sich) freuen", "感到高興、期待", ["字母詞表"]],
+  ["der Freund", "朋友", ["字母詞表"]],
+  ["früher", "以前、較早", ["字母詞表"]],
+  ["frühstücken", "吃早餐", ["字母詞表"]],
+  ["das Frühstück", "早餐", ["字母詞表"]],
+  ["die Führung", "導覽", ["字母詞表"]],
+  ["für", "為了、給", ["字母詞表"]],
+  ["der Fuß", "腳", ["字母詞表"]],
+  ["der Fußball", "足球", ["字母詞表"]],
+  ["der Garten", "花園", ["字母詞表"]],
+  ["der Gast", "客人", ["字母詞表"]],
+  ["geben", "給", ["字母詞表"]],
+  ["geboren", "出生", ["字母詞表"]],
+  ["das Geburtsjahr", "出生年份", ["字母詞表"]],
+  ["der Geburtsort", "出生地", ["字母詞表"]],
+  ["der Geburtstag", "生日", ["字母詞表"]],
+  ["gefallen", "使人喜歡", ["字母詞表"]],
+  ["gegen", "反對、大約在", ["字母詞表"]],
+  ["gehen", "走、去", ["字母詞表"]],
+  ["gehören", "屬於", ["字母詞表"]],
+  ["das Geld", "錢", ["字母詞表"]],
+  ["das Gemüse", "蔬菜", ["字母詞表"]],
+  ["das Gepäck", "行李", ["字母詞表"]],
+  ["gerade", "此刻、直的", ["字母詞表"]],
+  ["geradeaus", "直走", ["字母詞表"]],
+  ["gern(e)", "樂意", ["字母詞表"]],
+  ["das Geschäft", "商店、生意", ["字母詞表"]],
+  ["das Geschenk", "禮物", ["字母詞表"]],
+  ["die Geschwister (pl.)", "兄弟姊妹", ["字母詞表"]],
+  ["das Gespräch", "談話", ["字母詞表"]],
+  ["gestern", "昨天", ["字母詞表"]],
+  ["gestorben", "過世", ["字母詞表"]],
+  ["das Getränk", "飲料", ["字母詞表"]],
+  ["das Gewicht", "重量", ["字母詞表"]],
+  ["gewinnen", "贏得", ["字母詞表"]],
+  ["das Glas", "玻璃、玻璃杯", ["字母詞表"]],
+  ["glauben", "相信", ["字母詞表"]],
+  ["gleich", "立刻、相同", ["字母詞表"]],
+  ["das Gleis", "股道", ["字母詞表"]],
+  ["das Glück", "幸運", ["字母詞表"]],
+  ["glücklich", "幸福的", ["字母詞表"]],
+  ["der Glückwunsch", "祝賀", ["字母詞表"]],
+  ["Grad (Celsius)", "攝氏度", ["字母詞表"]],
+  ["gratulieren", "祝賀", ["字母詞表"]],
+  ["grillen", "燒烤", ["字母詞表"]],
+  ["groß", "大的、高的", ["字母詞表"]],
+  ["die Größe", "尺寸", ["字母詞表"]],
+  ["die Großeltern (pl.)", "祖父母", ["字母詞表"]],
+  ["die Großmutter", "祖母、外祖母", ["字母詞表"]],
+  ["der Großvater", "祖父、外祖父", ["字母詞表"]],
+  ["die Gruppe", "團體", ["字母詞表"]],
+  ["der Gruß", "問候", ["字母詞表"]],
+  ["gültig", "有效的", ["字母詞表"]],
+  ["günstig", "划算、有利的", ["字母詞表"]],
+  ["gut", "好的", ["字母詞表"]],
+  ["das Haar", "頭髮", ["字母詞表"]],
+  ["haben", "有", ["字母詞表"]],
+  ["das Hähnchen", "雞肉、小雞", ["字母詞表"]],
+  ["die Halbpension", "含早晚餐的住宿", ["字母詞表"]],
+  ["die Halle", "大廳", ["字母詞表"]],
+  ["hallo", "你好", ["字母詞表"]],
+  ["halten", "停下、握住", ["字母詞表"]],
+  ["die Haltestelle", "站牌", ["字母詞表"]],
+  ["die Hand", "手", ["字母詞表"]],
+  ["das Handy", "手機", ["字母詞表"]],
+  ["das Haus", "房子", ["字母詞表"]],
+  ["die Hausaufgabe", "作業", ["字母詞表"]],
+  ["die Hausfrau", "家庭主婦", ["字母詞表"]],
+  ["der Hausmann", "家庭主夫", ["字母詞表"]],
+  ["die Heimat", "故鄉", ["字母詞表"]],
+  ["heiraten", "結婚", ["字母詞表"]],
+  ["heißen", "叫作", ["字母詞表"]],
+  ["helfen", "幫助", ["字母詞表"]],
+  ["hell", "明亮的", ["字母詞表"]],
+  ["der Herd", "爐子", ["字母詞表"]],
+  ["der Herr", "先生", ["字母詞表"]],
+  ["herzlich", "衷心地", ["字母詞表"]],
+  ["heute", "今天", ["字母詞表"]],
+  ["hier", "這裡", ["字母詞表"]],
+  ["die Hilfe", "幫助", ["字母詞表"]],
+  ["hinten", "後面", ["字母詞表"]],
+  ["das Hobby", "嗜好", ["字母詞表"]],
+  ["hoch", "高的", ["字母詞表"]],
+  ["die Hochzeit", "婚禮", ["字母詞表"]],
+  ["holen", "去取、去接", ["字母詞表"]],
+  ["hören", "聽", ["字母詞表"]],
+  ["das Hotel", "旅館", ["字母詞表"]],
+  ["der Hund", "狗", ["字母詞表"]],
+  ["der Hunger", "飢餓", ["字母詞表"]],
+  ["ich", "我", ["字母詞表"]],
+  ["ihr/ihm/ihn", "她（與格）、他（與格、受格）", ["字母詞表"]],
+  ["immer", "總是", ["字母詞表"]],
+  ["in", "在…裡", ["字母詞表"]],
+  ["die Information", "資訊", ["字母詞表"]],
+  ["international", "國際的", ["字母詞表"]],
+  ["das Internet", "網際網路", ["字母詞表"]],
+  ["ja", "是、對", ["字母詞表"]],
+  ["die Jacke", "外套", ["字母詞表"]],
+  ["jed-", "每個", ["字母詞表"]],
+  ["jetzt", "現在", ["字母詞表"]],
+  ["der Job", "工作", ["字母詞表"]],
+  ["der Jugendliche", "青少年", ["字母詞表"]],
+  ["jung", "年輕的", ["字母詞表"]],
+  ["der Junge", "男孩", ["字母詞表"]],
+  ["der Kaffee", "咖啡", ["字母詞表"]],
+  ["kaputt", "壞掉了", ["字母詞表"]],
+  ["die Karte", "卡片、地圖", ["字母詞表"]],
+  ["die Kreditkarte", "信用卡", ["字母詞表"]],
+  ["die Kartoffel", "馬鈴薯", ["字母詞表"]],
+  ["die Kasse", "收銀台", ["字母詞表"]],
+  ["kaufen", "買", ["字母詞表"]],
+  ["kein", "沒有任何", ["字母詞表"]],
+  ["kennen", "認識", ["字母詞表"]],
+  ["kennenlernen", "初次認識", ["字母詞表"]],
+  ["das Kind", "孩子", ["字母詞表"]],
+  ["der Kindergarten", "幼兒園", ["字母詞表"]],
+  ["das Kino", "電影院", ["字母詞表"]],
+  ["der Kiosk", "小販亭、報攤", ["字母詞表"]],
+  ["klar", "清楚的", ["字母詞表"]],
+  ["die Klasse", "班級", ["字母詞表"]],
+  ["die Kleidung", "衣物", ["字母詞表"]],
+  ["klein", "小的", ["字母詞表"]],
+  ["kochen", "煮飯", ["字母詞表"]],
+  ["der Koffer", "行李箱", ["字母詞表"]],
+  ["der Kollege", "同事", ["字母詞表"]],
+  ["kommen", "來", ["字母詞表"]],
+  ["können", "能夠", ["字母詞表"]],
+  ["das Konto", "銀行帳戶", ["字母詞表"]],
+  ["der Kopf", "頭", ["字母詞表"]],
+  ["kosten", "花費", ["字母詞表"]],
+  ["krank", "生病的", ["字母詞表"]],
+  ["kriegen", "得到", ["字母詞表"]],
+  ["die Küche", "廚房", ["字母詞表"]],
+  ["der Kuchen", "蛋糕", ["字母詞表"]],
+  ["der Kugelschreiber", "原子筆", ["字母詞表"]],
+  ["der Kühlschrank", "冰箱", ["字母詞表"]],
+  ["kulturell", "文化的", ["字母詞表"]],
+  ["sich kümmern", "照顧、處理", ["字母詞表"]],
+  ["der Kunde", "顧客", ["字母詞表"]],
+  ["der Kurs", "課程", ["字母詞表"]],
+  ["kurz", "短的", ["字母詞表"]],
+  ["lachen", "笑", ["字母詞表"]],
+  ["der Laden", "店鋪", ["字母詞表"]],
+  ["das Land", "國家、鄉間", ["字母詞表"]],
+  ["lang", "長的", ["字母詞表"]],
+  ["lange", "很久", ["字母詞表"]],
+  ["langsam", "慢的", ["字母詞表"]],
+  ["laufen", "走路、跑", ["字母詞表"]],
+  ["laut", "大聲的", ["字母詞表"]],
+  ["leben", "生活、活著", ["字母詞表"]],
+  ["das Leben", "生活、生命", ["字母詞表"]],
+  ["die Lebensmittel (pl.)", "食品", ["字母詞表"]],
+  ["ledig", "未婚", ["字母詞表"]],
+  ["legen", "放置（平放）", ["字母詞表"]],
+  ["der Lehrer", "老師", ["字母詞表"]],
+  ["leicht", "容易、輕的", ["字母詞表"]],
+  ["leider", "可惜", ["字母詞表"]],
+  ["leise", "安靜、小聲", ["字母詞表"]],
+  ["lernen", "學習", ["字母詞表"]],
+  ["lesen", "閱讀", ["字母詞表"]],
+  ["letzt-", "最後、上一次的", ["字母詞表"]],
+  ["die Leute (pl.)", "人們", ["字母詞表"]],
+  ["das Licht", "光、燈", ["字母詞表"]],
+  ["lieb-", "親愛的", ["字母詞表"]],
+  ["lieben", "愛", ["字母詞表"]],
+  ["lieber", "比較喜歡", ["字母詞表"]],
+  ["Lieblings-", "最喜愛的", ["字母詞表"]],
+  ["das Lied", "歌曲", ["字母詞表"]],
+  ["liegen", "躺、位於", ["字母詞表"]],
+  ["links", "左邊", ["字母詞表"]],
+  ["der Lkw", "卡車", ["字母詞表"]],
+  ["das Lokal", "餐館", ["字母詞表"]],
+  ["die Lösung", "解答", ["字母詞表"]],
+  ["lustig", "有趣的", ["字母詞表"]],
+  ["machen", "做", ["字母詞表"]],
+  ["das Mädchen", "女孩", ["字母詞表"]],
+  ["man", "泛指人們", ["字母詞表"]],
+  ["der Mann", "男人、丈夫", ["字母詞表"]],
+  ["männlich", "男性的", ["字母詞表"]],
+  ["die Maschine", "機器", ["字母詞表"]],
+  ["das Meer", "海", ["字母詞表"]],
+  ["mehr", "更多", ["字母詞表"]],
+  ["mein", "我的", ["字母詞表"]],
+  ["meist-", "大多數", ["字母詞表"]],
+  ["der Mensch", "人", ["字母詞表"]],
+  ["mieten", "租用", ["字母詞表"]],
+  ["die Miete", "租金", ["字母詞表"]],
+  ["die Milch", "牛奶", ["字母詞表"]],
+  ["mit", "跟、用", ["字母詞表"]],
+  ["mitbringen", "帶來", ["字母詞表"]],
+  ["mitkommen", "一起來", ["字母詞表"]],
+  ["mitmachen", "參加", ["字母詞表"]],
+  ["mitnehmen", "帶走", ["字母詞表"]],
+  ["die Mitte", "中央", ["字母詞表"]],
+  ["die Möbel (pl.)", "家具", ["字母詞表"]],
+  ["möchten", "想要", ["字母詞表"]],
+  ["mögen", "喜歡", ["字母詞表"]],
+  ["möglich", "可能", ["字母詞表"]],
+  ["der Moment", "片刻", ["字母詞表"]],
+  ["morgen", "明天", ["字母詞表"]],
+  ["müde", "累了", ["字母詞表"]],
+  ["der Mund", "嘴巴", ["字母詞表"]],
+  ["müssen", "必須", ["字母詞表"]],
+  ["die Mutter", "母親", ["字母詞表"]],
+  ["nach", "往、在…之後", ["字母詞表"]],
+  ["nächst-", "下一個", ["字母詞表"]],
+  ["der Name", "名字", ["字母詞表"]],
+  ["nehmen", "拿、搭乘", ["字母詞表"]],
+  ["nein", "不、否", ["字母詞表"]],
+  ["neu", "新的", ["字母詞表"]],
+  ["nicht", "不", ["字母詞表"]],
+  ["nichts", "沒有東西", ["字母詞表"]],
+  ["nie", "從不", ["字母詞表"]],
+  ["noch", "仍然、還", ["字母詞表"]],
+  ["normal", "正常的", ["字母詞表"]],
+  ["die Nummer", "號碼", ["字母詞表"]],
+  ["nur", "只有", ["字母詞表"]],
+  ["oben", "上方", ["字母詞表"]],
+  ["das Obst", "水果", ["字母詞表"]],
+  ["oder", "或者", ["字母詞表"]],
+  ["öffnen", "打開", ["字母詞表"]],
+  ["geöffnet", "開放著", ["字母詞表"]],
+  ["oft", "經常", ["字母詞表"]],
+  ["ohne", "沒有、無", ["字母詞表"]],
+  ["das Öl", "油", ["字母詞表"]],
+  ["die Oma", "奶奶、外婆", ["字母詞表"]],
+  ["der Opa", "爺爺、外公", ["字母詞表"]],
+  ["die Ordnung", "秩序", ["字母詞表"]],
+  ["der Ort", "地點", ["字母詞表"]],
+  ["das Papier", "紙", ["字母詞表"]],
+  ["die Papiere (pl.)", "文件、證件", ["字母詞表"]],
+  ["der Partner", "男性伴侶", ["字母詞表"]],
+  ["die Partnerin", "女性伴侶", ["字母詞表"]],
+  ["die Party", "派對", ["字母詞表"]],
+  ["der Pass", "護照", ["字母詞表"]],
+  ["die Pause", "休息時間", ["字母詞表"]],
+  ["der Plan", "計畫、地圖", ["字母詞表"]],
+  ["der Platz", "座位、廣場", ["字母詞表"]],
+  ["die Polizei", "警察", ["字母詞表"]],
+  ["die Pommes frites (pl.)", "炸薯條", ["字母詞表"]],
+  ["die Post", "郵局、郵件", ["字母詞表"]],
+  ["die Postleitzahl", "郵遞區號", ["字母詞表"]],
+  ["das Praktikum", "實習", ["字母詞表"]],
+  ["die Praxis", "診所、實務", ["字母詞表"]],
+  ["der Preis", "價格", ["字母詞表"]],
+  ["das Problem", "問題", ["字母詞表"]],
+  ["der Prospekt", "簡介小冊子", ["字母詞表"]],
+  ["die Prüfung", "考試", ["字母詞表"]],
+  ["pünktlich", "準時", ["字母詞表"]],
+  ["Rad fahren", "騎腳踏車", ["字母詞表"]],
+  ["rauchen", "抽菸", ["字母詞表"]],
+  ["der Raum", "房間、空間", ["字母詞表"]],
+  ["die Rechnung", "帳單", ["字母詞表"]],
+  ["rechts", "右邊", ["字母詞表"]],
+  ["regnen", "下雨", ["字母詞表"]],
+  ["der Regen", "雨", ["字母詞表"]],
+  ["der Reis", "米飯", ["字母詞表"]],
+  ["reisen", "旅行", ["字母詞表"]],
+  ["die Reise", "旅行", ["字母詞表"]],
+  ["das Reisebüro", "旅行社", ["字母詞表"]],
+  ["der Reiseführer", "旅遊指南、導遊", ["字母詞表"]],
+  ["reparieren", "修理", ["字母詞表"]],
+  ["die Reparatur", "修理", ["字母詞表"]],
+  ["das Restaurant", "餐廳", ["字母詞表"]],
+  ["die Rezeption", "接待櫃檯", ["字母詞表"]],
+  ["richtig", "正確的", ["字母詞表"]],
+  ["riechen", "聞起來", ["字母詞表"]],
+  ["ruhig", "安靜的", ["字母詞表"]],
+  ["der Saft", "果汁", ["字母詞表"]],
+  ["sagen", "說", ["字母詞表"]],
+  ["der Salat", "沙拉", ["字母詞表"]],
+  ["das Salz", "鹽", ["字母詞表"]],
+  ["der Satz", "句子", ["字母詞表"]],
+  ["die S-Bahn", "市郊列車", ["字母詞表"]],
+  ["der Schalter", "櫃檯、開關", ["字母詞表"]],
+  ["scheinen", "照耀、似乎", ["字母詞表"]],
+  ["schicken", "寄送", ["字母詞表"]],
+  ["das Schild", "標牌", ["字母詞表"]],
+  ["der Schinken", "火腿", ["字母詞表"]],
+  ["schlafen", "睡覺", ["字母詞表"]],
+  ["schlecht", "不好的", ["字母詞表"]],
+  ["schließen", "關閉", ["字母詞表"]],
+  ["geschlossen", "關著的", ["字母詞表"]],
+  ["der Schluss", "結束", ["字母詞表"]],
+  ["der Schlüssel", "鑰匙", ["字母詞表"]],
+  ["schmecken", "嚐起來", ["字母詞表"]],
+  ["schnell", "快速的", ["字母詞表"]],
+  ["schon", "已經", ["字母詞表"]],
+  ["schön", "漂亮的", ["字母詞表"]],
+  ["der Schrank", "櫃子", ["字母詞表"]],
+  ["schreiben", "寫", ["字母詞表"]],
+  ["der Schuh", "鞋子", ["字母詞表"]],
+  ["die Schule", "學校", ["字母詞表"]],
+  ["der Schüler", "學生", ["字母詞表"]],
+  ["schwer", "重的、困難的", ["字母詞表"]],
+  ["die Schwester", "姊妹", ["字母詞表"]],
+  ["schwimmen", "游泳", ["字母詞表"]],
+  ["das Schwimmbad", "游泳池", ["字母詞表"]],
+  ["der See", "湖", ["字母詞表"]],
+  ["sehen", "看見", ["字母詞表"]],
+  ["die Sehenswürdigkeit", "景點", ["字母詞表"]],
+  ["sehr", "非常", ["字母詞表"]],
+  ["sein", "是、在", ["字母詞表"]],
+  ["weg sein", "不在、離開", ["字母詞表"]],
+  ["zu sein", "關著", ["字母詞表"]],
+  ["seit", "自從", ["字母詞表"]],
+  ["selbstständig", "自營的、獨立的", ["字母詞表"]],
+  ["sich", "自己", ["字母詞表"]],
+  ["sie", "她、他們", ["字母詞表"]],
+  ["Sie", "您", ["字母詞表"]],
+  ["sitzen", "坐", ["字母詞表"]],
+  ["so", "這樣、如此", ["字母詞表"]],
+  ["das Sofa", "沙發", ["字母詞表"]],
+  ["sofort", "立即", ["字母詞表"]],
+  ["der Sohn", "兒子", ["字母詞表"]],
+  ["sollen", "應該", ["字母詞表"]],
+  ["die Sonne", "太陽", ["字母詞表"]],
+  ["spät", "晚的", ["字母詞表"]],
+  ["später", "稍後", ["字母詞表"]],
+  ["die Speisekarte", "菜單", ["字母詞表"]],
+  ["spielen", "玩", ["字母詞表"]],
+  ["der Sport", "運動", ["字母詞表"]],
+  ["die Sprache", "語言", ["字母詞表"]],
+  ["sprechen", "說話", ["字母詞表"]],
+  ["die Stadt", "城市", ["字母詞表"]],
+  ["stehen", "站著", ["字母詞表"]],
+  ["die Stelle", "位置、職缺", ["字母詞表"]],
+  ["stellen", "放置（立放）", ["字母詞表"]],
+  ["der Stock", "樓層", ["字母詞表"]],
+  ["die Straße", "街道", ["字母詞表"]],
+  ["die Straßenbahn", "路面電車", ["字母詞表"]],
+  ["studieren", "就讀大學", ["字母詞表"]],
+  ["das Studium", "大學學業", ["字母詞表"]],
+  ["der Student", "大學生", ["字母詞表"]],
+  ["die Stunde", "小時", ["字母詞表", "時間單位"]],
+  ["suchen", "尋找", ["字母詞表"]],
+  ["tanzen", "跳舞", ["字母詞表"]],
+  ["die Tasche", "包包、口袋", ["字母詞表"]],
+  ["das Taxi", "計程車", ["字母詞表"]],
+  ["der Tee", "茶", ["字母詞表"]],
+  ["der Teil", "部分", ["字母詞表"]],
+  ["telefonieren", "打電話", ["字母詞表"]],
+  ["das Telefon", "電話", ["字母詞表"]],
+  ["der Termin", "預約", ["字母詞表"]],
+  ["der Test", "測驗", ["字母詞表"]],
+  ["teuer", "昂貴的", ["字母詞表"]],
+  ["der Text", "文章、文字", ["字母詞表"]],
+  ["das Thema", "主題", ["字母詞表"]],
+  ["das Ticket", "票", ["字母詞表"]],
+  ["der Tisch", "桌子", ["字母詞表"]],
+  ["die Tochter", "女兒", ["字母詞表"]],
+  ["die Toilette", "廁所", ["字母詞表"]],
+  ["die Tomate", "番茄", ["字母詞表"]],
+  ["tot", "死亡的", ["字母詞表"]],
+  ["(sich) treffen", "見面", ["字母詞表"]],
+  ["die Treppe", "樓梯", ["字母詞表"]],
+  ["trinken", "喝", ["字母詞表"]],
+  ["tschüss", "再見", ["字母詞表"]],
+  ["tun", "做", ["字母詞表"]],
+  ["über", "在…上方、關於", ["字母詞表"]],
+  ["übernachten", "過夜", ["字母詞表"]],
+  ["überweisen", "匯款", ["字母詞表"]],
+  ["die Uhr", "時鐘、點鐘", ["字母詞表"]],
+  ["um", "在（時刻）、圍繞", ["字母詞表"]],
+  ["umziehen", "搬家、換衣", ["字母詞表"]],
+  ["und", "和", ["字母詞表"]],
+  ["unser-", "我們的", ["字母詞表"]],
+  ["unten", "下方", ["字母詞表"]],
+  ["unter", "在…下方", ["字母詞表"]],
+  ["der Unterricht", "課堂", ["字母詞表"]],
+  ["unterschreiben", "簽名", ["字母詞表"]],
+  ["die Unterschrift", "簽名", ["字母詞表"]],
+  ["der Urlaub", "休假", ["字母詞表"]],
+  ["der Vater", "父親", ["字母詞表"]],
+  ["verboten", "禁止的", ["字母詞表"]],
+  ["verdienen", "賺取", ["字母詞表"]],
+  ["der Verein", "協會", ["字母詞表"]],
+  ["verheiratet", "已婚", ["字母詞表"]],
+  ["verkaufen", "賣", ["字母詞表"]],
+  ["der Verkäufer", "店員、賣家", ["字母詞表"]],
+  ["vermieten", "出租", ["字母詞表"]],
+  ["der Vermieter", "房東", ["字母詞表"]],
+  ["verstehen", "理解", ["字母詞表"]],
+  ["der Verwandte", "親戚", ["字母詞表"]],
+  ["viel", "許多", ["字母詞表"]],
+  ["vielleicht", "也許", ["字母詞表"]],
+  ["von", "從、由", ["字母詞表"]],
+  ["vor", "在…前", ["字母詞表"]],
+  ["der Vorname", "名字（名）", ["字母詞表"]],
+  ["die Vorsicht", "小心", ["字母詞表"]],
+  ["(sich) vorstellen", "介紹自己、想像", ["字母詞表"]],
+  ["die Vorwahl", "電話區碼", ["字母詞表"]],
+  ["wandern", "健行", ["字母詞表"]],
+  ["wann", "何時", ["字母詞表"]],
+  ["warten", "等待", ["字母詞表"]],
+  ["warum", "為什麼", ["字母詞表"]],
+  ["was", "什麼", ["字母詞表"]],
+  ["was für ein", "哪一種", ["字母詞表"]],
+  ["(sich) waschen", "洗", ["字母詞表"]],
+  ["das Wasser", "水", ["字母詞表"]],
+  ["weh tun", "疼痛", ["字母詞表"]],
+  ["weiblich", "女性的", ["字母詞表"]],
+  ["der Wein", "葡萄酒", ["字母詞表"]],
+  ["weit", "遠的", ["字母詞表"]],
+  ["weiter", "繼續、更遠", ["字母詞表"]],
+  ["welch-", "哪個", ["字母詞表"]],
+  ["die Welt", "世界", ["字母詞表"]],
+  ["wenig", "很少", ["字母詞表"]],
+  ["wer", "誰", ["字母詞表"]],
+  ["werden", "變成", ["字母詞表"]],
+  ["das Wetter", "天氣", ["字母詞表"]],
+  ["wichtig", "重要的", ["字母詞表"]],
+  ["wie", "如何、像", ["字母詞表"]],
+  ["wiederholen", "重複", ["字母詞表"]],
+  ["das Wiederhören", "下次通話見", ["字母詞表"]],
+  ["das Wiedersehen", "再見", ["字母詞表"]],
+  ["wie viel", "多少", ["字母詞表"]],
+  ["willkommen", "歡迎", ["字母詞表"]],
+  ["der Wind", "風", ["字母詞表"]],
+  ["wir", "我們", ["字母詞表"]],
+  ["wissen", "知道", ["字母詞表"]],
+  ["wo", "哪裡", ["字母詞表"]],
+  ["woher", "從哪裡", ["字母詞表"]],
+  ["wohin", "往哪裡", ["字母詞表"]],
+  ["wohnen", "居住", ["字母詞表"]],
+  ["die Wohnung", "住宅", ["字母詞表"]],
+  ["wollen", "想要", ["字母詞表"]],
+  ["das Wort", "詞", ["字母詞表"]],
+  ["wunderbar", "好極了", ["字母詞表"]],
+  ["zahlen", "付錢", ["字母詞表"]],
+  ["die Zeit", "時間", ["字母詞表"]],
+  ["zurzeit", "目前", ["字母詞表"]],
+  ["die Zeitung", "報紙", ["字母詞表"]],
+  ["die Zigarette", "香菸", ["字母詞表"]],
+  ["das Zimmer", "房間", ["字母詞表"]],
+  ["der Zoll", "海關", ["字母詞表"]],
+  ["zu", "到、太", ["字母詞表"]],
+  ["zufrieden", "滿意的", ["字母詞表"]],
+  ["der Zug", "火車", ["字母詞表"]],
+  ["zurück", "回去", ["字母詞表"]],
+  ["zusammen", "一起、總共", ["字母詞表"]],
+  ["zwischen", "在…之間", ["字母詞表"]],
+  ["eins", "一", ["數字"]],
+  ["zwei", "二", ["數字"]],
+  ["drei", "三", ["數字"]],
+  ["vier", "四", ["數字"]],
+  ["fünf", "五", ["數字"]],
+  ["sechs", "六", ["數字"]],
+  ["sieben", "七", ["數字"]],
+  ["acht", "八", ["數字"]],
+  ["neun", "九", ["數字"]],
+  ["zehn", "十", ["數字"]],
+  ["elf", "十一", ["數字"]],
+  ["zwölf", "十二", ["數字"]],
+  ["dreizehn", "十三", ["數字"]],
+  ["vierzehn", "十四", ["數字"]],
+  ["fünfzehn", "十五", ["數字"]],
+  ["sechzehn", "十六", ["數字"]],
+  ["siebzehn", "十七", ["數字"]],
+  ["achtzehn", "十八", ["數字"]],
+  ["neunzehn", "十九", ["數字"]],
+  ["zwanzig", "二十", ["數字"]],
+  ["einundzwanzig", "二十一", ["數字"]],
+  ["dreißig", "三十", ["數字"]],
+  ["vierzig", "四十", ["數字"]],
+  ["fünfzig", "五十", ["數字"]],
+  ["sechzig", "六十", ["數字"]],
+  ["siebzig", "七十", ["數字"]],
+  ["achtzig", "八十", ["數字"]],
+  ["neunzig", "九十", ["數字"]],
+  ["hundert", "一百", ["數字"]],
+  ["hunderteins", "一百零一", ["數字"]],
+  ["zweihundert", "二百", ["數字"]],
+  ["tausend", "一千", ["數字"]],
+  ["eine Million", "一百萬", ["數字"]],
+  ["eine Milliarde", "十億", ["數字"]],
+  ["erste", "第一", ["數字"]],
+  ["zweite", "第二", ["數字"]],
+  ["dritte", "第三", ["數字"]],
+  ["vierte", "第四", ["數字"]],
+  ["ein halb", "二分之一", ["日期"]],
+  ["ein Viertel", "四分之一", ["日期"]],
+  ["neunzehnhundertneunundneunzig", "一九九九年", ["日期"]],
+  ["zweitausendvierzehn", "二〇一四年", ["日期"]],
+  ["der erste März", "三月一日", ["日期"]],
+  ["der erste Dritte", "三月一日（月份用序數）", ["日期"]],
+  ["zwölfter Vierter", "四月十二日（月份用序數）", ["日期"]],
+  ["zweitausendzwei", "二〇〇二年", ["日期"]],
+  ["null Uhr drei", "零點零三分", ["鐘點"]],
+  ["sieben Uhr fünfzehn", "七點十五分", ["鐘點"]],
+  ["dreizehn Uhr siebzehn", "十三點十七分", ["鐘點"]],
+  ["vierundzwanzig Uhr", "二十四點", ["鐘點"]],
+  ["ein Uhr", "一點", ["鐘點"]],
+  ["fünf Minuten vor eins", "十二點五十五分", ["鐘點"]],
+  ["fünf Minuten nach eins", "一點零五分", ["鐘點"]],
+  ["Viertel vor zwei", "一點四十五分", ["鐘點"]],
+  ["Viertel nach zwei", "兩點十五分", ["鐘點"]],
+  ["halb drei", "兩點半", ["鐘點"]],
+  ["die Sekunde", "秒", ["時間單位"]],
+  ["die Minute", "分鐘", ["時間單位"]],
+  ["der Tag", "天／白天", ["時間單位", "一天的時段"]],
+  ["die Woche", "週", ["時間單位"]],
+  ["das Jahr", "年", ["時間單位"]],
+  ["der Wochentag", "一週中的一天", ["星期"]],
+  ["das Wochenende", "週末", ["星期"]],
+  ["am Wochenende", "在週末", ["星期"]],
+  ["der Sonntag", "星期日", ["星期"]],
+  ["der Montag", "星期一", ["星期"]],
+  ["der Dienstag", "星期二", ["星期"]],
+  ["der Mittwoch", "星期三", ["星期"]],
+  ["der Donnerstag", "星期四", ["星期"]],
+  ["der Freitag", "星期五", ["星期"]],
+  ["der Samstag", "星期六", ["星期"]],
+  ["der Sonnabend", "星期六（另一種說法）", ["星期"]],
+  ["der Morgen", "早晨", ["一天的時段"]],
+  ["der Vormittag", "上午", ["一天的時段"]],
+  ["der Mittag", "中午", ["一天的時段"]],
+  ["der Nachmittag", "下午", ["一天的時段"]],
+  ["der Abend", "傍晚", ["一天的時段"]],
+  ["die Nacht", "夜晚", ["一天的時段"]],
+  ["der Januar", "一月", ["月份"]],
+  ["der Februar", "二月", ["月份"]],
+  ["der März", "三月", ["月份"]],
+  ["der April", "四月", ["月份"]],
+  ["der Mai", "五月", ["月份"]],
+  ["der Juni", "六月", ["月份"]],
+  ["der Juli", "七月", ["月份"]],
+  ["der August", "八月", ["月份"]],
+  ["der September", "九月", ["月份"]],
+  ["der Oktober", "十月", ["月份"]],
+  ["der November", "十一月", ["月份"]],
+  ["der Dezember", "十二月", ["月份"]],
+  ["der Frühling", "春天", ["季節"]],
+  ["das Frühjahr", "春季", ["季節"]],
+  ["der Sommer", "夏天", ["季節"]],
+  ["der Herbst", "秋天", ["季節"]],
+  ["der Winter", "冬天", ["季節"]],
+  ["der Euro", "歐元", ["貨幣"]],
+  ["der Cent", "分", ["貨幣"]],
+  ["ein Meter", "一公尺", ["度量衡"]],
+  ["ein Zentimeter", "一公分", ["度量衡"]],
+  ["ein Meter fünfzehn", "一公尺十五公分", ["度量衡"]],
+  ["zweihundert Kilometer", "二百公里", ["度量衡"]],
+  ["ein Quadratmeter", "一平方公尺", ["度量衡"]],
+  ["ein Grad unter Null", "零下一度", ["度量衡"]],
+  ["minus ein Grad", "負一度", ["度量衡"]],
+  ["vier Grad über Null", "零上四度", ["度量衡"]],
+  ["plus vier Grad", "正四度", ["度量衡"]],
+  ["ein Prozent", "百分之一", ["度量衡"]],
+  ["ein Liter", "一公升", ["度量衡"]],
+  ["ein Gramm", "一公克", ["度量衡"]],
+  ["ein Pfund", "一磅（德國日常用法為五百公克）", ["度量衡"]],
+  ["ein Kilo", "一公斤", ["度量衡"]],
+  ["ein Kilogramm", "一千公克", ["度量衡"]],
+  ["Deutschland", "德國", ["國家與國籍"]],
+  ["der Deutsche", "德國男子", ["國家與國籍"]],
+  ["die Deutsche", "德國女子", ["國家與國籍"]],
+  ["ein Deutscher", "一名德國男子", ["國家與國籍"]],
+  ["eine Deutsche", "一名德國女子", ["國家與國籍"]],
+  ["Deutsche", "德國人（複數）", ["國家與國籍"]],
+  ["deutsch", "德國的、德語的", ["國家與國籍"]],
+  ["Europa", "歐洲", ["國家與國籍"]],
+  ["der Europäer", "歐洲男子", ["國家與國籍"]],
+  ["europäisch", "歐洲的", ["國家與國籍"]],
+  ["die Türkei", "土耳其", ["國家與國籍"]],
+  ["der Türke", "土耳其男子", ["國家與國籍"]],
+  ["die Türkin", "土耳其女子", ["國家與國籍"]],
+  ["türkisch", "土耳其的", ["國家與國籍"]],
+  ["Finnland", "芬蘭", ["國家與國籍"]],
+  ["der Finne", "芬蘭男子", ["國家與國籍"]],
+  ["die Finnin", "芬蘭女子", ["國家與國籍"]],
+  ["finnisch", "芬蘭的", ["國家與國籍"]],
+  ["Mexiko", "墨西哥", ["國家與國籍"]],
+  ["der Mexikaner", "墨西哥男子", ["國家與國籍"]],
+  ["die Mexikanerin", "墨西哥女子", ["國家與國籍"]],
+  ["mexikanisch", "墨西哥的", ["國家與國籍"]],
+  ["schwarz", "黑色", ["顏色"]],
+  ["grau", "灰色", ["顏色"]],
+  ["blau", "藍色", ["顏色"]],
+  ["grün", "綠色", ["顏色"]],
+  ["weiß", "白色", ["顏色"]],
+  ["rot", "紅色", ["顏色"]],
+  ["gelb", "黃色", ["顏色"]],
+  ["braun", "棕色", ["顏色"]],
+  ["der Norden", "北方", ["方位"]],
+  ["der Süden", "南方", ["方位"]],
+  ["der Westen", "西方", ["方位"]],
+  ["der Osten", "東方", ["方位"]],
+  ["Auf Wiedersehen!", "再見！", ["生活用語補充"]],
+  ["Auf Wiederhören!", "下次通話見！", ["生活用語補充"]],
+  ["Guten Appetit!", "祝用餐愉快！", ["生活用語補充"]],
+  ["Guten Morgen!", "早安！", ["生活用語補充"]],
+  ["Guten Tag!", "日安！", ["生活用語補充"]],
+  ["Guten Abend!", "晚安！（見面）", ["生活用語補充"]],
+  ["Gute Nacht!", "晚安！（道別）", ["生活用語補充"]],
+  ["die Ärztin", "女醫師", ["生活用語補充"]],
+  ["die Lehrerin", "女老師", ["生活用語補充"]],
+  ["die Kundin", "女性顧客", ["生活用語補充"]],
+  ["die Schülerin", "女學生（中小學）", ["生活用語補充"]],
+  ["die Studentin", "女大學生", ["生活用語補充"]],
+  ["die Freundin", "女性朋友", ["生活用語補充"]],
+  ["die Kollegin", "女性同事", ["生活用語補充"]],
+  ["die Verkäuferin", "女店員", ["生活用語補充"]],
+  ["die Ausländerin", "外國女子", ["生活用語補充"]],
+  ["die Beamtin", "女公務員", ["生活用語補充"]],
+  ["die Fahrerin", "女性駕駛員", ["生活用語補充"]],
+  ["die Europäerin", "歐洲女子", ["生活用語補充"]],
+  ["das Rathaus", "市政廳", ["生活用語補充"]],
+  ["der Hauptbahnhof", "中央車站", ["生活用語補充"]],
+];
+</script>
+<script>
+const vocabularyByWord = new Map(vocabulary.map(card => [card[0], card]));
+const practiceKey = 'nebelstadt-vocabulary-v1';
+const categories = [...new Set(vocabulary.flatMap(card => card[2]))];
+const medals = [
+  ['紙燈旅人', 6],
+  ['路標修復師', 30],
+  ['霧鎮嚮導', 100],
+  ['夜班列車長', 300],
+  ['詞性羅盤大師', vocabulary.length]
+];
+function readPractice() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(practiceKey));
+    if (!saved) throw new Error();
+    const valid = words => new Set(Array.isArray(words) ? words.filter(word => vocabularyByWord.has(word)) : []);
+    return {
+      known: valid(saved.known), mistakes: valid(saved.mistakes),
+      coins: Number.isSafeInteger(saved.coins) && saved.coins >= 0 ? saved.coins : 0
+    };
+  } catch {
+    return {known: new Set(), mistakes: new Set(), coins: 0};
+  }
+}
+const practice = readPractice();
+function savePractice() {
+  try {
+    localStorage.setItem(practiceKey, JSON.stringify({
+      known: [...practice.known], mistakes: [...practice.mistakes], coins: practice.coins
+    }));
+  } catch {}
+}
+function shuffled(items) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+function updateRewards() {
+  const count = practice.known.size;
+  get('rewards').innerHTML = '<h3>旅人收藏</h3><div class="reward">✦ '+practice.coins+' 枚燈火幣</div>'+
+    '<p>已收集 '+count+' / '+vocabulary.length+' 張單字卡</p>'+
+    '<progress class="meter" value="'+count+'" max="'+vocabulary.length+'" aria-label="單字收集進度"></progress>'+
+    medals.map(([label,goal]) => '<div class="loot">'+(count >= goal ? '✦ ' : '◇ ')+label+
+      ' <span>· '+goal+' 張</span></div>').join('');
+}
+const categoryOptions = categories.map(category => '<option>'+category+'</option>').join('');
+let mode = 'new', selectedCategory = '', round = null;
+function openPractice() {
+  get('story').hidden = true;
+  get('workshop').hidden = false;
+  get('storyMode').setAttribute('aria-pressed', 'false');
+  get('practiceMode').setAttribute('aria-pressed', 'true');
+  renderPractice(true);
+}
+get('practiceMode').onclick = openPractice;
+get('storyMode').onclick = () => {
+  get('story').hidden = false;
+  get('workshop').hidden = true;
+  get('storyMode').setAttribute('aria-pressed', 'true');
+  get('practiceMode').setAttribute('aria-pressed', 'false');
+};
+function question(card, index) {
+  const [word, meaning] = card;
+  const noun = /^(der|die|das) ([A-ZÄÖÜ][\p{L}-]+)$/u.exec(word);
+  if (index % 3 === 2 && noun && !vocabulary.some(([other]) =>
+    other !== word && /^(der|die|das) /.test(other) && other.slice(4) === noun[2])) {
+    return {word, meaning, answer:noun[1], germanOptions:true, prompt:'___ '+noun[2],
+      instruction:'用詞性羅盤選定冠詞 · '+meaning, promptGerman:true,
+      options:shuffled(['der','die','das']), hinted:false};
+  }
+  const germanOptions = index % 2 === 1;
+  const answer = germanOptions ? word : meaning;
+  const wrong = new Set();
+  const pool = shuffled(vocabulary);
+  for (const [otherWord, otherMeaning] of pool) {
+    if (otherWord.toLowerCase() === word.toLowerCase() ||
+        otherMeaning.split(/[、／]/).some(gloss => meaning.split(/[、／]/).includes(gloss))) continue;
+    wrong.add(germanOptions ? otherWord : otherMeaning);
+    if (wrong.size === 2) break;
+  }
+  return {word, meaning, answer, germanOptions, options: shuffled([answer,...wrong]), hinted:false,
+    prompt:germanOptions ? meaning : word, promptGerman:!germanOptions,
+    instruction:germanOptions ? '選出對應的德文' : '選出中文意思'};
+}
+function startRound(kind) {
+  mode = kind;
+  const group = vocabulary.filter(card => !selectedCategory || card[2].includes(selectedCategory));
+  const pool = kind === 'mistakes' ? group.filter(card => practice.mistakes.has(card[0])) : group;
+  if (!pool.length) return;
+  const ordered = kind === 'new'
+    ? [...shuffled(pool.filter(card=>!practice.known.has(card[0]))),...shuffled(pool.filter(card=>practice.known.has(card[0])))]
+    : shuffled(pool);
+  round = {questions: ordered.slice(0,6).map(question), index:0, correct:0, streak:0, earned:0, picked:null};
+  renderPractice(true);
+}
+function renderPractice(focus=false) {
+  updateRewards();
+  let view = '<div class="label" lang="de">NEBELPRÜFUNG</div><h2 tabindex="-1">迷霧試煉</h2>';
+  if (!round) {
+    const missed = vocabulary.filter(card => practice.mistakes.has(card[0]) && (!selectedCategory || card[2].includes(selectedCategory))).length;
+    view += '<p class="muted">每輪最多六題。答對點亮單字卡，連對三題加送兩枚燈火幣。</p>'+
+      '<div class="filters"><label for="challengeGroup">練習範圍</label><select id="challengeGroup"><option value="">全部詞庫</option>'+
+      categoryOptions+'</select></div><div class="challenge-menu" style="margin-top:12px">'+
+      '<button class="answer" data-start="new"><strong>探索新詞</strong>優先挑戰尚未收集的單字</button>'+
+      '<button class="answer" data-start="mix"><strong>隨機挑戰</strong>混合新詞與已收集的單字</button>'+
+      '<button class="answer" data-start="mistakes" '+(missed?'':'disabled')+'><strong>修補錯題</strong>'+missed+' 張待複習的單字卡</button></div>';
+  } else if (round.index === round.questions.length) {
+    const perfect = round.correct === round.questions.length;
+    view += '<div class="prompt stamp-pop"><strong>'+ (perfect?'全對！迷霧散開了。':'完成這一輪')+'</strong>'+
+      '<span>答對 '+round.correct+' / '+round.questions.length+' 題 · 獲得 '+round.earned+' 枚燈火幣</span></div>'+
+      '<button class="primary" data-start="'+(mode === 'mistakes' ? 'new' : mode)+'">'+(mode === 'mistakes' ? '探索新詞' : '再玩一輪')+'</button> '+
+      '<button class="subtle" data-menu>選擇試煉</button>';
+  } else {
+    const q = round.questions[round.index];
+    const answeredQuestion = round.picked !== null;
+    view += '<p class="muted">第 '+(round.index+1)+' / '+round.questions.length+' 題 · 連對 '+round.streak+' 題</p>'+
+      '<div class="prompt"><span class="muted">'+q.instruction+'</span><strong '+(q.promptGerman?'lang="de"':'')+'>'+
+      q.prompt+'</strong></div><div class="options">'+q.options.map((option,i)=>{
+        const result = answeredQuestion ? option === q.answer ? ' correct' : round.picked === option ? ' wrong' : '' : '';
+        return '<button class="answer'+result+'" data-pick="'+i+'" '+(answeredQuestion || q.eliminated === option ? 'disabled ' : '')+
+          (q.germanOptions?'lang="de"':'')+'>'+option+(q.eliminated === option ? ' · 已排除' : '')+'</button>';
+      }).join('')+'</div>';
+    if (answeredQuestion) {
+      view += '<p class="feedback" role="status">'+(round.picked === q.answer?'答對了！':'先記下這張，下次可以重練。')+
+        ' <strong lang="de">'+q.word+'</strong> · '+q.meaning+'</p><button class="primary" data-advance>'+
+        (round.index+1===round.questions.length?'查看成績':'下一題')+'</button>';
+    } else {
+      view += '<button class="subtle" style="margin-top:12px" data-hint '+(practice.coins < 2 || q.hinted ? 'disabled' : '')+'>排除一個選項 · 2 枚燈火幣</button>';
+    }
+  }
+  if (round && round.index < round.questions.length) view += ' <button class="subtle" style="margin-top:12px" data-menu>離開本輪</button>';
+  get('challenge').innerHTML = view;
+  if (!round) get('challengeGroup').value = selectedCategory;
+  if (focus) (get('challenge').querySelector('[data-advance]') || get('challenge').querySelector('h2')).focus();
+}
+get('challenge').onchange = event => {
+  if(event.target.id !== 'challengeGroup') return;
+  selectedCategory = event.target.value;
+  renderPractice();
+  get('challengeGroup').focus();
+};
+get('challenge').onclick = event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  if (button.dataset.start) {startRound(button.dataset.start);return;}
+  if ('menu' in button.dataset) {round = null;renderPractice(true);return;}
+  if ('advance' in button.dataset) {round.index++;round.picked = null;renderPractice(true);return;}
+  const q = round?.questions[round.index];
+  if (!q || round.picked !== null) return;
+  if ('hint' in button.dataset) {
+    if (practice.coins < 2 || q.hinted) return;
+    q.hinted = true;
+    q.eliminated = q.options.find(option => option !== q.answer);
+    practice.coins -= 2;
+  } else if ('pick' in button.dataset) {
+    const option = q.options[Number(button.dataset.pick)];
+    if (option === undefined || option === q.eliminated) return;
+    round.picked = option;
+    if (option === q.answer) {
+      round.correct++;
+      round.streak++;
+      const bonus = 1 + (round.streak % 3 === 0 ? 2 : 0);
+      round.earned += bonus;
+      practice.coins += bonus;
+      practice.known.add(q.word);
+      practice.mistakes.delete(q.word);
+    } else {
+      round.streak = 0;
+      practice.mistakes.add(q.word);
+    }
+  } else return;
+  savePractice();
+  renderPractice(true);
+};
+const pageSize = 24;
+let bookPage = 0;
+get('topics').innerHTML = '<option value="">所有分類</option>'+categoryOptions;
+function renderBook() {
+  const query = get('lookup').value.trim().toLocaleLowerCase('de');
+  const topic = get('topics').value;
+  const rows = vocabulary.filter(([word,meaning,groups]) =>
+    (!topic || groups.includes(topic)) && (word.toLocaleLowerCase('de').includes(query) || meaning.includes(query)));
+  const pages = Math.max(1,Math.ceil(rows.length/pageSize));
+  bookPage = Math.min(bookPage,pages-1);
+  get('wordCount').textContent = rows.length+' 張 · 第 '+(bookPage+1)+' / '+pages+' 頁';
+  get('words').innerHTML = rows.slice(bookPage*pageSize,(bookPage+1)*pageSize).map(([word,meaning])=>
+    '<li><strong lang="de">'+word+'</strong> · '+meaning+(practice.known.has(word)?' <span class="reward" aria-label="已收集">✓</span>':'')+'</li>').join('');
+  get('words').scrollTop = 0;
+  get('wordPrev').disabled = bookPage === 0;
+  get('wordNext').disabled = bookPage+1 >= pages;
+}
+get('book').onclick = () => {renderBook();get('journal').showModal();};
+get('lookup').oninput = get('topics').onchange = () => {bookPage = 0;renderBook();};
+get('wordPrev').onclick = () => {bookPage--;renderBook();};
+get('wordNext').onclick = () => {bookPage++;renderBook();};
+</script>
+</body>
+</html>
